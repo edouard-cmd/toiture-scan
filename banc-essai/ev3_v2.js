@@ -793,12 +793,16 @@
         // On n'intègre que la partie continue du pan : l'intégration s'arrête au
         // premier trou de 20 cm (deux tranches sous 30 % de la densité intérieure).
         // Une haie, un auvent ou un toit voisin plus loin ne s'ajoutent pas.
-        let n = 0;
+        let n = 0, bFin = 12;
         for (let b = 13; b < nb; b++) {
           if (bins[b] < 0.3 * inner && (b + 1 >= nb || bins[b + 1] < 0.3 * inner)) break;
           n += bins[b];
+          if (bins[b] > 0) bFin = b;
         }
-        c.d = Math.max(0, Math.min(dmax, -0.2 + (n / inner) * 0.1));
+        // Jamais au-delà du dernier point lu : si le débord est mieux lu que l'intérieur
+        // (zinc, tuile claire au bord d'une ardoise sombre), l'intégration le gonflerait.
+        const etendue = -1.5 + (bFin + 2) * 0.1; // une tranche de marge : le dernier point n'est pas au ras du bord
+        c.d = Math.max(0, Math.min(dmax, -0.2 + (n / inner) * 0.1, etendue));
         c.mesure = true;
       }
     }

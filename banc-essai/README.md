@@ -17,7 +17,7 @@ avec `harvest.js` (l'IGN n'est pas joignable depuis l'environnement de calcul). 
     node dumpviz.js ev3_v2.js viz && python3 viz.py viz planches
 
 Résultats du 9 décembre 2026 (moteur v2) :
-- synthétiques, surface de couverture débords compris : écart moyen +0,0 %, médian 1 %, 90 % des cas sous 3,4 %, pire 6,4 %
+- synthétiques, surface de couverture débords compris : écart moyen −0,8 %, médian 0,9 %, 90 % des cas sous 3,4 %, pire 6,5 %
   (villa complexe en ardoise peu lue). L'ancien calcul MNS de l'appli : +5 à +30 %.
 - réels : l'appli en ligne (pente supposée BD TOPO, débord forfaitaire 40 cm) s'écarte de la mesure de 16 % en médiane,
   de -39 % à +58 % ; 26 maisons sur 39 au-delà de 10 %.
